@@ -34,5 +34,14 @@
   "group": "thesis",
   "image": "media/GB8JyCBiDWbt49plQpqDL.png",
   "byline": "Alexandros Pantazis"
+ },
+ {
+  "slug": "heat-risk-attica",
+  "title": "Heat Risk Index                        Athens, Greece",
+  "summary": "Heat Risk Index for the Athens basin at 20 m: land surface temperature, vegetation and population, 2015-2023.",
+  "lang": "en",
+  "group": "heat",
+  "image": "media/prMzFVwCnoBbuQW9EXjMp.jpeg",
+  "byline": "Pantazis Alexandros & Vlachou Eleni "
  }
 ]

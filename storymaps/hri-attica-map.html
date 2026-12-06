@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heat Risk Index, Athens 2015-2023 | Interactive map</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans@5.1.1/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans@5.1.1/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<style>
+  html, body { margin: 0; height: 100%; font: 14px/1.45 "Noto Sans", system-ui, sans-serif; color: #002625; }
+  #map { position: absolute; inset: 0; }
+  .panel { position: absolute; top: 12px; left: 12px; z-index: 2; background: #fff; border-radius: 10px; box-shadow: 0 4px 18px rgba(0, 0, 0, .16); padding: 14px 16px; width: 290px; max-height: calc(100% - 50px); overflow: auto; }
+  .panel h1 { font-size: 17px; margin: 0 0 4px; }
+  .panel p { margin: 0 0 10px; color: #5d6b6a; font-size: 12.5px; }
+  .panel label { display: flex; gap: 8px; align-items: center; padding: 4px 0; cursor: pointer; }
+  .panel a { color: #087a96; }
+  .legend { margin-top: 10px; border-top: 1px solid #e3e8e7; padding-top: 10px; font-size: 12.5px; }
+  .bar { height: 12px; border-radius: 3px; margin: 4px 0 2px; }
+  .ticks { display: flex; justify-content: space-between; color: #5d6b6a; }
+  .cls { display: flex; align-items: center; gap: 6px; margin: 2px 0; }
+  .cls i { width: 16px; height: 12px; border-radius: 2px; display: inline-block; }
+  .op { width: 100%; }
+  .nowebgl { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 30px; text-align: center; }
+  @media (max-width: 600px) { .panel { width: auto; right: 12px; max-height: 45%; } }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div class="panel">
+  <h1>Heat Risk Index, Athens</h1>
+  <p>Recomputed at 20 m from Landsat 8/9, Sentinel-2 and WorldPop (July-August). <a href="heat-risk-attica.html">Read the story</a></p>
+  <div id="layers"></div>
+  <label style="display:block">Opacity <input id="op" class="op" type="range" min="0.2" max="1" step="0.05" value="0.85"></label>
+  <div id="legend" class="legend"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script>
+(async function () {
+  const KEYS = ["hri2023_attica", "hri2021_attica", "lst2023_attica", "lst2015_attica", "ndvi2023_attica", "pop_attica"];
+  const R = await (await fetch("data/rasters/rasters.json")).json();
+  const want = new URLSearchParams(location.search).get("layer");
+  let cur = KEYS.includes(want) ? want : KEYS[0];
+  const lb = document.getElementById("layers");
+  KEYS.filter(k => R[k]).forEach(k => {
+    const l = document.createElement("label");
+    l.innerHTML = `<input type="radio" name="lyr" value="${k}" ${k === cur ? "checked" : ""}> ${R[k].title}`;
+    lb.appendChild(l);
+  });
+  function legend(k) {
+    const r = R[k]; const lg = document.getElementById("legend");
+    if (r.classed) {
+      const lab = ["Very low", "Low", "Moderate", "High", "Very high"];
+      lg.innerHTML = r.palette.map((c, i) => `<div class="cls"><i style="background:${c}"></i>${lab[i]} (${(1 + i * 0.8).toFixed(1)}-${(1.8 + i * 0.8).toFixed(1)})</div>`).join("");
+    } else {
+      lg.innerHTML = `<div class="bar" style="background:linear-gradient(90deg,${r.palette.join(",")})"></div><div class="ticks"><span>${r.min}${r.unit ? " " + r.unit : ""}</span><span>${r.max}${r.unit ? " " + r.unit : ""}</span></div>`;
+    }
+  }
+  let map;
+  try {
+    map = new maplibregl.Map({
+      container: "map", center: [23.73, 37.98], zoom: 10.3, maxZoom: 16, hash: true,
+      style: { version: 8, sources: { base: { type: "raster", tileSize: 256, maxzoom: 16, attribution: "Esri, HERE, Garmin, © OpenStreetMap contributors",
+        tiles: ["https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"] } },
+        layers: [{ id: "base", type: "raster", source: "base" }] }
+    });
+  } catch (e) {
+    document.getElementById("map").innerHTML = '<div class="nowebgl">This map needs WebGL. Turn on hardware acceleration in your browser settings.</div>';
+    legend(cur); return;
+  }
+  map.addControl(new maplibregl.NavigationControl(), "top-right");
+  map.addControl(new maplibregl.ScaleControl(), "bottom-right");
+  map.on("load", () => {
+    KEYS.filter(k => R[k]).forEach(k => {
+      const r = R[k];
+      map.addSource(k, { type: "raster", tiles: [new URL(r.tiles, location.href).href.replace(/%7B/g, "{").replace(/%7D/g, "}")], tileSize: 256, minzoom: r.minzoom, maxzoom: r.maxzoom, bounds: r.bounds });
+      map.addLayer({ id: k, type: "raster", source: k, layout: { visibility: k === cur ? "visible" : "none" }, paint: { "raster-opacity": 0.85, "raster-resampling": "nearest" } });
+    });
+    legend(cur);
+  });
+  lb.addEventListener("change", e => {
+    map.setLayoutProperty(cur, "visibility", "none"); cur = e.target.value;
+    map.setLayoutProperty(cur, "visibility", "visible"); legend(cur);
+  });
+  document.getElementById("op").addEventListener("input", e => KEYS.forEach(k => map.getLayer(k) && map.setPaintProperty(k, "raster-opacity", +e.target.value)));
+})();
+</script>
+</body>
+</html>

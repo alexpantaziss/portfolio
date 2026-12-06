@@ -53,7 +53,7 @@
   }
   function sizeClass(n) {
     const sz = (n.config || {}).size;
-    return sz === "full" ? "full" : sz === "wide" ? "wide" : "";
+    return sz === "full" ? "full" : sz === "wide" ? "wide" : sz === "small" ? "small" : "";
   }
   function strip(html) { const d = el("div"); d.innerHTML = html || ""; return d.textContent.trim(); }
   async function getJSON(url) { const r = await fetch(url); if (!r.ok) throw new Error(url + " " + r.status); return r.json(); }
@@ -184,7 +184,9 @@
     const ids = [];
     if (def.raster) {
       const r = RASTERS[def.raster];
-      if (!map.getSource("r:" + def.raster)) map.addSource("r:" + def.raster, { type: "image", url: r.url, coordinates: r.coordinates });
+      if (!map.getSource("r:" + def.raster)) map.addSource("r:" + def.raster, r.tiles
+        ? { type: "raster", tiles: [new URL(r.tiles, location.href).href.replace(/%7B/g, "{").replace(/%7D/g, "}")], tileSize: 256, minzoom: r.minzoom, maxzoom: r.maxzoom, bounds: r.bounds }
+        : { type: "image", url: r.url, coordinates: r.coordinates });
       map.addLayer({ id: base + "#0", type: "raster", source: "r:" + def.raster, paint: { "raster-opacity": 0.88, "raster-resampling": "nearest" } });
       ids.push(base + "#0");
     } else {
@@ -499,6 +501,10 @@
         parent.appendChild(t); return;
       }
       case "immersive": { parent.appendChild(el("div", "clear")); parent.appendChild(sidecarBlock(n)); return; }
+      case "button": {
+        const w = el("div", "block standard story-button"); const a = el("a", "btn", d.text || "Link");
+        a.href = d.link || "#"; a.target = "_blank"; a.rel = "noopener"; w.appendChild(a); parent.appendChild(w); return;
+      }
       case "credits": {
         const c = el("section", "credits");
         n.children.forEach(cid => {
@@ -507,7 +513,11 @@
           else renderInto(c, cid, false);
         });
         const isHRI = Object.values(S.nodes).some(x => x.type === "webmap" && /9a7a7c73|655e5124/.test(mapIdOf(x)));
-        c.appendChild(el("div", "rebuild-note", (T.note || "") + (isHRI ? NOTE_HRI : "")));
+        const isAttica = Object.values(S.nodes).some(x => x.type === "webmap" && /ef883e68/.test(mapIdOf(x)));
+        const NOTE_ATTICA = LANG === "el"
+          ? " Τα rasters 20×20 m για το λεκανοπέδιο (HRI 2023 και 2021, LST 2015 και 2023, NDVI 2023, πληθυσμός) υπολογίστηκαν ξανά με την ίδια μέθοδο (Landsat 8/9 C2 L2, Sentinel-2 L2A, WorldPop 2020, Ιούλιος-Αύγουστος). Ο πληθυσμός κανονικοποιείται σε όλη την περιοχή, οπότε οι τιμές HRI δεν ταυτίζονται με αυτές της ανάλυσης για τον Δήμο Αθηναίων."
+          : " The 20×20 m rasters for the Athens basin (HRI 2023 and 2021, LST 2015 and 2023, NDVI 2023, population) were recomputed with the same method (Landsat 8/9 C2 L2, Sentinel-2 L2A, WorldPop 2020, July-August). Population is normalised over the whole area, so HRI values differ from the Municipality of Athens analysis.";
+        c.appendChild(el("div", "rebuild-note", (T.note || "") + (isHRI ? NOTE_HRI : "") + (isAttica ? NOTE_ATTICA : "")));
         parent.appendChild(c); return;
       }
       default:
