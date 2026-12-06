@@ -399,6 +399,7 @@
   }
   .card.feature { grid-column: span 12; }
   .card.card--third { grid-column: span 4; }
+  .card.card--half { grid-column: span 6; }
   .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: color-mix(in srgb, var(--color-accent) 40%, var(--color-border)); }
   .card-visual {
     height: 180px; position: relative; overflow: hidden;
@@ -703,7 +704,7 @@
     .contact-grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 720px) {
-    .card, .card.feature, .card.card--third { grid-column: span 12; }
+    .card, .card.feature, .card.card--third, .card.card--half { grid-column: span 12; }
     .nav-links { display: none; }
     .menu-toggle { display: grid; }
     .nav-links.open {
@@ -899,8 +900,12 @@
         </a>
 
         <!-- HVI Athens -->
-        <a class="card reveal" data-cat="heat" href="storymaps/heat-vulnerability-athens.html" target="_blank" rel="noopener">
+        <a class="card reveal" data-cat="heat" href="storymaps/heat-vulnerability-athens-en.html" target="_blank" rel="noopener">
           <div class="card-visual">
+            <div class="lang-pick" aria-label="Choose language">
+              <span role="link" tabindex="0" data-href="storymaps/heat-vulnerability-athens-en.html">English</span>
+              <span role="link" tabindex="0" data-href="storymaps/heat-vulnerability-athens.html">Ελληνικά</span>
+            </div>
             <img class="card-photo" src="HVI.jpeg" alt="Heat Vulnerability Index map of Athens Municipality combining environmental and socio-economic risk data" loading="lazy">
             <span class="card-cat">Heat &amp; Climate</span>
                         <div class="vlabel">
@@ -977,7 +982,7 @@
         <h2 style="font-size: clamp(1.3rem,3vw,1.7rem)">Smaller projects &amp; highlights</h2>
       </div>
       <div class="proj-grid" data-no-filter>
-        <article class="card card--third reveal" data-cat="visualization">
+        <article class="card card--half reveal" data-cat="visualization">
           <div class="card-body">
             <h3 style="font-size:1.1rem">National Garden of Athens</h3>
             <p>A 3D, designed visualization of the historic National Garden.</p>
@@ -988,23 +993,12 @@
             </div>
           </div>
         </article>
-        <article class="card card--third reveal" data-cat="visualization">
+        <article class="card card--half reveal" data-cat="visualization">
           <div class="card-body">
             <h3 style="font-size:1.1rem">Fire Incidents App</h3>
             <p>Application visualizing the biggest fire incidents over recent years.</p>
             <div class="card-link-row">
               <a class="btn btn-ghost btn-sm" href="https://ellinogermaniki.projects.earthengine.app/view/firesgreece" target="_blank" rel="noopener">Learn more
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </a>
-            </div>
-          </div>
-        </article>
-        <article class="card card--third reveal" data-cat="visualization">
-          <div class="card-body">
-            <h3 style="font-size:1.1rem">ArcGIS Workflows for Climate Change</h3>
-            <p>Presentations on GIS workflows for climate resilience, adaptation and disaster response (MSc, Univ. of Piraeus).</p>
-            <div class="card-link-row">
-              <a class="btn btn-ghost btn-sm" href="https://storymaps.arcgis.com/collections/5507488315a04484952c64a9c01b984d" target="_blank" rel="noopener">Learn more
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
               </a>
             </div>
@@ -1364,9 +1358,10 @@
 
     <div class="pr-actions">
       <button class="btn btn-primary btn-sm" type="button" id="prOpen">Open CV</button>
-      <a class="btn btn-ghost btn-sm" href="Alexandros Pantazis_MSc Environmental Engineer.pdf" download>Download PDF</a>
+      <a class="btn btn-ghost btn-sm" href="Alexandros_Pantazis_CV_Project_Manager.pdf" download>Download PDF</a>
       <button class="btn btn-ghost btn-sm" type="button" id="prAgain">Print again</button>
     </div>
+    <a class="pr-real" href="Alexandros Pantazis_MSc Environmental Engineer.pdf" target="_blank" rel="noopener">Looking for my academic CV? Open it here</a>
     <button class="pr-real" type="button" id="prReal">…or send it to a real printer</button>
   </div>
 </div>
@@ -1377,11 +1372,12 @@
     <div class="cv-modal-head">
       <span class="t">Curriculum Vitae</span>
       <div class="cv-modal-actions">
-        <a class="cv-modal-dl" href="Alexandros Pantazis_MSc Environmental Engineer.pdf" download>Download PDF</a>
+        <a class="cv-modal-dl" href="Alexandros Pantazis_MSc Environmental Engineer.pdf" target="_blank" rel="noopener">Academic CV</a>
+        <a class="cv-modal-dl" href="Alexandros_Pantazis_CV_Project_Manager.pdf" download>Download PDF</a>
         <button class="cv-modal-close" type="button" aria-label="Close preview" data-cv-close>&times;</button>
       </div>
     </div>
-    <iframe title="CV preview" data-src="Alexandros Pantazis_MSc Environmental Engineer.pdf"></iframe>
+    <iframe title="CV preview" data-src="Alexandros_Pantazis_CV_Project_Manager.pdf"></iframe>
   </div>
 </div>
 
@@ -1520,7 +1516,7 @@
     var printBtn = document.getElementById('printBtn');
     var prModal = document.getElementById('prModal');
     if (printBtn && prModal) {
-      var CV_PDF = 'Alexandros Pantazis_MSc Environmental Engineer.pdf';
+      var CV_PDF = 'Alexandros_Pantazis_CV_Project_Manager.pdf';
       var prStage = document.getElementById('prStage');
       var prTitle = document.getElementById('prTitle');
       var prPaper = prStage.querySelector('.pr-paper');

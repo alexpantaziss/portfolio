@@ -4,9 +4,26 @@
   "title": "Πολυκριτηριακή Ανάλυση Θερμικού Ρίσκου και Ευαλωτότητας",
   "summary": "Πολυκριτηριακή ανάλυση θερμικού ρίσκου και ευαλωτότητας για τις 144 γειτονιές του Δήμου Αθηναίων (MSc).",
   "lang": "el",
+  "translations": {
+   "el": "heat-vulnerability-athens",
+   "en": "heat-vulnerability-athens-en"
+  },
   "group": "heat",
   "image": "media/36P3TVF9DLUk58y0hdG5b.jpg",
   "byline": "Ελένη Βλάχου & Αλέξανδρος Πανταζής"
+ },
+ {
+  "slug": "heat-vulnerability-athens-en",
+  "title": "Multi-criteria Analysis of Heat Risk and Heat Vulnerability",
+  "summary": "Multi-criteria analysis of heat risk and heat vulnerability for the 144 neighbourhoods of the Municipality of Athens (MSc).",
+  "lang": "en",
+  "translations": {
+   "el": "heat-vulnerability-athens",
+   "en": "heat-vulnerability-athens-en"
+  },
+  "group": "heat",
+  "image": "media/36P3TVF9DLUk58y0hdG5b.jpg",
+  "byline": "Eleni Vlachou & Alexandros Pantazis"
  },
  {
   "slug": "heat-risk-athens",

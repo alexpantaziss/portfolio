@@ -230,18 +230,35 @@
     return ids;
   }
 
+  const EN_LABELS = {
+    "1 (χαμηλή)": "1 (low)", "5 (υψηλή)": "5 (high)", "LST (κλάση)": "LST (class)", "Έλλειψη πρασίνου (κλάση)": "Lack of green (class)",
+    "Αγοραστική δύναμη (κλάση τρωτότητας)": "Purchasing power (vulnerability class)", "Ανεργία (κλάση)": "Unemployment (class)",
+    "Γειτονίες Αθήνας (HRI)": "Athens neighbourhoods (HRI)", "Γειτονιές Αθήνας (Αγοραστική δύναμη)": "Athens neighbourhoods (purchasing power)",
+    "Γειτονιές Αθήνας (Ανεργία)": "Athens neighbourhoods (unemployment)", "Γειτονιές Αθήνας (Ηλικιωμένοι)": "Athens neighbourhoods (over 60)",
+    "Γειτονιές Αθήνας (Κοινωνικοοικονομικοί δείκτες)": "Athens neighbourhoods (socio-economic indicators)", "Γειτονιές Αθήνας (Παιδιά)": "Athens neighbourhoods (children)",
+    "Γειτονιές Αθήνας (Πληθυσμός)": "Athens neighbourhoods (population)", "Γειτονιές Αθήνας (Πράσινο)": "Athens neighbourhoods (green)",
+    "Γειτονιές Αθήνας (θερμοκρασία)": "Athens neighbourhoods (temperature)", "Δείκτης Θερμικής Ευαλωτότητας": "Heat Vulnerability Index",
+    "Κοινωνικοοικονομική τρωτότητα (1-5)": "Socio-economic vulnerability (1-5)", "Μέση LST γειτονιάς (°C)": "Mean neighbourhood LST (°C)",
+    "Μέσο NDVI γειτονιάς": "Mean neighbourhood NDVI", "Μεσαίος": "Medium", "Παιδιά έως 14 ετών (κλάση)": "Children up to 14 (class)",
+    "Πληθυσμός raster": "Population raster", "Πληθυσμός άνω των 60 (κλάση)": "Population over 60 (class)", "Πολύ υψηλός": "Very high",
+    "Πολύ χαμηλός": "Very low", "Πυκνότητα πληθυσμού (κλάση)": "Population density (class)", "Υψηλός": "High", "Χαμηλός": "Low",
+    "Επιφανειακή θερμοκρασία (LST)": "Land surface temperature (LST)", "Δείκτης βλάστησης (NDVI)": "Vegetation index (NDVI)",
+    "Πληθυσμός (άτομα / 100 m)": "Population (people / 100 m)", "Δείκτης Θερμικού Κινδύνου (HRI)": "Heat Risk Index (HRI)"
+  };
+  const L = s => (LANG === "en" && EN_LABELS[s]) || s;
   const FIELD_LABELS = {
     el: { name: "Γειτονιά", synoikia: "Συνοικία", dk: "Δημ. Κοινότητα", hvi_label: "Θερμική ευαλωτότητα", hvi: "Δείκτης (1-5)", lst: "Μέση LST (°C)", ndvi: "Μέσο NDVI",
       pop_density: "Πληθυσμός", purchasing_power: "Αγοραστική δύναμη (€)", age_60plus: "Άνω των 60", age_0_14: "Έως 14 ετών", unemployed: "Άνεργοι" },
-    en: {}
+    en: { name: "Neighbourhood", synoikia: "District", dk: "Municipal community", hvi_label: "Heat vulnerability", hvi: "Index (1-5)", lst: "Mean LST (°C)", ndvi: "Mean NDVI",
+      pop_density: "Population", purchasing_power: "Purchasing power (€)", age_60plus: "Over 60", age_0_14: "Up to 14", unemployed: "Unemployed" }
   };
   function popup(map, e, source) {
     const f = e.features && e.features[0]; if (!f) return;
     const p = f.properties; let html = "";
     if (source === "hri_neighbourhoods") {
-      const L = FIELD_LABELS.el;
-      html = `<b>${p.name}</b><table>` + ["synoikia", "dk", "hvi_label", "hvi", "lst", "ndvi", "pop_density", "purchasing_power", "age_60plus", "age_0_14", "unemployed"]
-        .filter(k => p[k] != null && p[k] !== "").map(k => `<tr><td>${L[k]}</td><td>${p[k]}</td></tr>`).join("") + "</table>";
+      const FL = FIELD_LABELS[LANG] || FIELD_LABELS.el;
+      html = `<b>${LANG === "en" && p.name_en ? p.name_en : p.name}</b><table>` + ["synoikia", "dk", "hvi_label", "hvi", "lst", "ndvi", "pop_density", "purchasing_power", "age_60plus", "age_0_14", "unemployed"]
+        .filter(k => p[k] != null && p[k] !== "" && !(LANG === "en" && (k === "synoikia" || k === "dk"))).map(k => `<tr><td>${FL[k]}</td><td>${p[k]}</td></tr>`).join("") + "</table>";
     } else if (/_routes$/.test(source)) {
       html = `<b>Route ${p.Name}</b><table>` +
         (p.TotalDistance ? `<tr><td>Distance</td><td>${(p.TotalDistance / 1000).toFixed(1)} km</td></tr>` : "") +
@@ -268,9 +285,9 @@
         if (seen.has("r" + def.raster)) continue; seen.add("r" + def.raster);
         if (r.classed) {
           const labs = LANG === "el" ? ["Πολύ χαμηλός", "Χαμηλός", "Μεσαίος", "Υψηλός", "Πολύ υψηλός"] : ["Very low", "Low", "Moderate", "High", "Very high"];
-          out.push(`<div class="lg-title">${r.title}</div>` + r.palette.map((c, i) => `<div class="lg-row"><span class="sw" style="background:${c}"></span>${labs[i]}</div>`).join(""));
+          out.push(`<div class="lg-title">${L(r.title)}</div>` + r.palette.map((c, i) => `<div class="lg-row"><span class="sw" style="background:${c}"></span>${labs[i]}</div>`).join(""));
         } else {
-          out.push(`<div class="lg-title">${r.title}</div><div class="grad" style="background:linear-gradient(to right,${r.palette.join(",")})"></div><div class="grad-l"><span>${r.min}${r.unit}</span><span>${r.max}${r.unit}</span></div>`);
+          out.push(`<div class="lg-title">${L(r.title)}</div><div class="grad" style="background:linear-gradient(to right,${r.palette.join(",")})"></div><div class="grad-l"><span>${r.min}${r.unit}</span><span>${r.max}${r.unit}</span></div>`);
         }
         continue;
       }
@@ -279,15 +296,15 @@
       if (seen.has(key)) continue; seen.add(key);
       if (st.type === "class") {
         const stops = def.filter ? st.stops.filter(([v]) => v === def.filter[2]) : st.stops;
-        out.push(`<div class="lg-title">${st.legend || t}</div>` + stops.map(([v, c]) => `<div class="lg-row"><span class="sw" style="background:${c}"></span>${st.labels ? st.labels[st.stops.findIndex(s => s[0] === v)] : v}</div>`).join(""));
+        out.push(`<div class="lg-title">${L(st.legend || t)}</div>` + stops.map(([v, c]) => `<div class="lg-row"><span class="sw" style="background:${c}"></span>${st.labels ? L(st.labels[st.stops.findIndex(s => s[0] === v)]) : v}</div>`).join(""));
       } else if (st.type === "ramp") {
-        out.push(`<div class="lg-title">${st.legend || t}</div><div class="grad" style="background:linear-gradient(to right,${st.colors.join(",")})"></div><div class="grad-l"><span>${st.min}</span><span>${st.max}</span></div>`);
+        out.push(`<div class="lg-title">${L(st.legend || t)}</div><div class="grad" style="background:linear-gradient(to right,${st.colors.join(",")})"></div><div class="grad-l"><span>${st.min}</span><span>${st.max}</span></div>`);
       } else if (st.type === "route") {
-        out.push(`<div class="lg-row"><span class="sw line" style="background:linear-gradient(to right,${ROUTE_COLORS.slice(0, 6).join(",")})"></span>${st.legend || t}</div>`);
+        out.push(`<div class="lg-row"><span class="sw line" style="background:linear-gradient(to right,${ROUTE_COLORS.slice(0, 6).join(",")})"></span>${L(st.legend || t)}</div>`);
       } else if (st.type === "line" || st.type === "outline") {
-        out.push(`<div class="lg-row"><span class="sw line" style="background:${st.color}"></span>${st.legend || t}</div>`);
+        out.push(`<div class="lg-row"><span class="sw line" style="background:${st.color}"></span>${L(st.legend || t)}</div>`);
       } else {
-        out.push(`<div class="lg-row"><span class="sw dot" style="background:${st.color}"></span>${st.legend || t}</div>`);
+        out.push(`<div class="lg-row"><span class="sw dot" style="background:${st.color}"></span>${L(st.legend || t)}</div>`);
       }
     }
     return out.join("");
@@ -369,7 +386,7 @@
         }));
         ids.forEach((id, i) => { const m = node(id); const vis = (m.data.mapLayers || defaultLayers(m)).filter(l => l.visible)
             .map(l => { const d = (MAPS.maps[mapIdOf(m)] || {}).layers || {}; const def = d[l.title]; if (!def || def.basemap) return null;
-              return def.raster ? RASTERS[def.raster].title : (resolveStyle(def).legend || l.title); }).filter(Boolean);
+              return L(def.raster ? RASTERS[def.raster].title : (resolveStyle(def).legend || l.title)); }).filter(Boolean);
           box.appendChild(el("div", "tag " + (i ? "r" : "l"), [...new Set(vis)].join(" + ") || strip(m.data.caption))); });
       });
     } else {
