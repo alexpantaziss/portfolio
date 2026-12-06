@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Επεξεργασία ιστοριών</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans@5.1.1/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans@5.1.1/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="assets/editor.css">
+</head>
+<body>
+<header class="ed-bar">
+  <a class="ed-home" href="index.html">← Ιστορίες</a>
+  <select id="storySel" title="Ιστορία"></select>
+  <button id="newBtn" class="ghost">+ Νέα ιστορία</button>
+  <span class="grow"></span>
+  <span id="status" class="status"></span>
+  <button id="previewBtn" class="ghost" title="Ανανέωση προεπισκόπησης">↻ Προεπισκόπηση</button>
+  <button id="dlBtn" class="ghost" title="Κατέβασμα του αρχείου της ιστορίας">Λήψη JSON</button>
+  <button id="saveBtn" class="primary">Αποθήκευση στο GitHub</button>
+  <button id="ghBtn" class="ghost" title="Ρυθμίσεις GitHub">⚙</button>
+</header>
+<div class="ed-main">
+  <section id="editor" class="ed-panel"></section>
+  <section class="ed-preview"><iframe id="preview" title="Προεπισκόπηση"></iframe></section>
+</div>
+
+<dialog id="ghDlg">
+  <form method="dialog">
+    <h2>Σύνδεση με GitHub</h2>
+    <p class="hint">Η αποθήκευση γίνεται κατευθείαν στο αποθετήριο του portfolio και η αλλαγή φαίνεται online σε 1-2 λεπτά. Χρειάζεται ένα <b>fine-grained personal access token</b> με δικαίωμα <i>Contents: Read and write</i> μόνο για αυτό το αποθετήριο. Το token μένει μόνο σε αυτόν τον browser.</p>
+    <label>Λογαριασμός <input name="owner" required></label>
+    <label>Αποθετήριο <input name="repo" required></label>
+    <label>Branch <input name="branch" required></label>
+    <label>Φάκελος του site στο αποθετήριο <input name="base" placeholder="storymaps"></label>
+    <label>Token <input name="token" type="password" autocomplete="off"></label>
+    <p class="hint"><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Δημιουργία token στο GitHub ↗</a></p>
+    <menu><button value="cancel" class="ghost" formnovalidate>Άκυρο</button><button value="ok" class="primary">Αποθήκευση ρυθμίσεων</button></menu>
+  </form>
+</dialog>
+
+<dialog id="newDlg">
+  <form method="dialog">
+    <h2>Νέα ιστορία</h2>
+    <label>Τίτλος <input name="title" required></label>
+    <label>Διεύθυνση (slug) <input name="slug" pattern="[a-z0-9-]+" required placeholder="π.χ. heat-islands-thessaloniki"></label>
+    <label>Γλώσσα <select name="lang"><option value="el">Ελληνικά</option><option value="en">English</option></select></label>
+    <label>Ενότητα στην αρχική <select name="group"><option value="heat">Θερμικός κίνδυνος</option><option value="thesis">Διπλωματική</option><option value="other">Άλλες ιστορίες</option></select></label>
+    <label>Σύντομη περιγραφή (για την κάρτα) <input name="summary"></label>
+    <menu><button value="cancel" class="ghost" formnovalidate>Άκυρο</button><button value="ok" class="primary">Δημιουργία</button></menu>
+  </form>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="assets/editor.js"></script>
+</body>
+</html>

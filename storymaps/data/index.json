@@ -1,0 +1,38 @@
+[
+ {
+  "slug": "heat-vulnerability-athens",
+  "title": "Πολυκριτηριακή Ανάλυση Θερμικού Ρίσκου και Ευαλωτότητας",
+  "summary": "Πολυκριτηριακή ανάλυση θερμικού ρίσκου και ευαλωτότητας για τις 144 γειτονιές του Δήμου Αθηναίων (MSc).",
+  "lang": "el",
+  "group": "heat",
+  "image": "media/36P3TVF9DLUk58y0hdG5b.jpg",
+  "byline": "Ελένη Βλάχου & Αλέξανδρος Πανταζής"
+ },
+ {
+  "slug": "heat-risk-athens",
+  "title": "Δείκτης Θερμικού Κινδύνου στον Δήμο Αθηναίων",
+  "summary": "Ο Δείκτης Θερμικού Κινδύνου στον Δήμο Αθηναίων, σύντομη εκδοχή (Hellas GIS).",
+  "lang": "el",
+  "group": "heat",
+  "image": "media/bpCjKn9EkxS3UlzOK5f_v.jpeg",
+  "byline": "Αλέξανδρος Πανταζής, Ελένη Βάχου, Μηνάς Χατζγηγεωργιάδης, Ιώ Δογάνη και Δρ. Θάνος Δογάνης"
+ },
+ {
+  "slug": "school-bus-routing-gr",
+  "title": "Βελτιστοποίηση διαδρομών σχολικών λεωφορείων",
+  "summary": "Βελτιστοποίηση διαδρομών σχολικών λεωφορείων με ΓΣΠ και εκτίμηση περιβαλλοντικού και οικονομικού αντικτύπου (διπλωματική).",
+  "lang": "el",
+  "group": "thesis",
+  "image": "media/GB8JyCBiDWbt49plQpqDL.png",
+  "byline": "Αλέξανδρος Πανταζής"
+ },
+ {
+  "slug": "school-bus-routing-en",
+  "title": "School Bus Route Optimization Using GIS",
+  "summary": "School bus route optimization using GIS: environmental and economic impact (Marathon Data Conference).",
+  "lang": "en",
+  "group": "thesis",
+  "image": "media/GB8JyCBiDWbt49plQpqDL.png",
+  "byline": "Alexandros Pantazis"
+ }
+]

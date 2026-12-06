@@ -1,0 +1,92 @@
+{
+  "_comment": "Each original ArcGIS web map (by item id) and its layers, keyed by the layer title used in the stories. 'source' is a GeoJSON file or a raster key in data/rasters/rasters.json.",
+  "styles": {
+    "hvi5": {"type": "class", "field": "hvi_class", "stops": [[1, "#069d61"], [2, "#6dcc7e"], [3, "#b5bb83"], [4, "#f28d0a"], [5, "#d91428"]],
+             "labels": ["Πολύ χαμηλός", "Χαμηλός", "Μεσαίος", "Υψηλός", "Πολύ υψηλός"], "legend": "Δείκτης Θερμικής Ευαλωτότητας"},
+    "class_heat": {"type": "class", "stops": [[1, "#ffffb2"], [2, "#fecc5c"], [3, "#fd8d3c"], [4, "#f03b20"], [5, "#bd0026"]],
+                   "labels": ["1 (χαμηλή)", "2", "3", "4", "5 (υψηλή)"]},
+    "class_purple": {"type": "class", "stops": [[1, "#f2f0f7"], [2, "#cbc9e2"], [3, "#9e9ac8"], [4, "#756bb1"], [5, "#54278f"]],
+                     "labels": ["1 (χαμηλή)", "2", "3", "4", "5 (υψηλή)"]}
+  },
+  "maps": {
+    "9a7a7c73717f4abd931b8e504f25a512": {
+      "title": "HRI Presentation maps at Municipality support",
+      "layers": {
+        "LST raster": {"raster": "lst"},
+        "NDVI raster": {"raster": "ndvi"},
+        "Πληθυσμός raster": {"raster": "pop"},
+        "Group HRI Athens center polygons": {"source": "hri_neighbourhoods", "style": "hvi5"},
+        "Γειτονιές Αθήνας (Πράσινο)": {"source": "hri_neighbourhoods", "style": {"type": "ramp", "field": "ndvi", "min": 0.06, "max": 0.49, "colors": ["#f7fcf5", "#a1d99b", "#238b45", "#00441b"], "legend": "Μέσο NDVI γειτονιάς"}},
+        "Γειτονιές Αθήνας (θερμοκρασία)": {"source": "hri_neighbourhoods", "style": {"type": "ramp", "field": "lst", "min": 43, "max": 51, "colors": ["#fff5b0", "#fdb462", "#f46d43", "#a50026"], "legend": "Μέση LST γειτονιάς (°C)"}},
+        "Γειτονιές Αθήνας (Κοινωνικοοικονομικοί δείκτες)": {"source": "hri_neighbourhoods", "style": {"type": "ramp", "field": "c_socio", "min": 1, "max": 5, "colors": ["#f2f0f7", "#9e9ac8", "#54278f"], "legend": "Κοινωνικοοικονομική τρωτότητα (1-5)"}},
+        "Γειτονιές Αθήνας (Ηλικιωμένοι)": {"source": "hri_neighbourhoods", "style": "class_purple", "field": "c_age60", "legend": "Πληθυσμός άνω των 60 (κλάση)"},
+        "Γειτονιές Αθήνας (Παιδιά)": {"source": "hri_neighbourhoods", "style": "class_purple", "field": "c_age14", "legend": "Παιδιά έως 14 ετών (κλάση)"},
+        "Γειτονιές Αθήνας (Πληθυσμός)": {"source": "hri_neighbourhoods", "style": "class_purple", "field": "c_pop", "legend": "Πυκνότητα πληθυσμού (κλάση)"},
+        "Γειτονιές Αθήνας (Αγοραστική δύναμη)": {"source": "hri_neighbourhoods", "style": "class_purple", "field": "c_purch", "legend": "Αγοραστική δύναμη (κλάση τρωτότητας)"},
+        "Γειτονιές Αθήνας (Ανεργία)": {"source": "hri_neighbourhoods", "style": "class_purple", "field": "c_unemp", "legend": "Ανεργία (κλάση)"},
+        "Group LST Center": {"source": "hri_neighbourhoods", "style": "class_heat", "field": "c_lst", "legend": "LST (κλάση)"},
+        "Group NDVI Center": {"source": "hri_neighbourhoods", "style": "class_heat", "field": "c_ndvi", "legend": "Έλλειψη πρασίνου (κλάση)"},
+        "Group Scocioeconomic Center": {"source": "hri_neighbourhoods", "style": {"type": "ramp", "field": "c_socio", "min": 1, "max": 5, "colors": ["#f2f0f7", "#9e9ac8", "#54278f"], "legend": "Κοινωνικοοικονομική τρωτότητα (1-5)"}},
+        "Group population center": {"source": "hri_neighbourhoods", "style": "class_purple", "field": "c_pop", "legend": "Πυκνότητα πληθυσμού (κλάση)"},
+        "Global Background": {"basemap": true}
+      }
+    },
+    "655e5124cb9444c29d727c134a5f65e1": {
+      "title": "HRI Presentation maps at Municipality",
+      "layers": {
+        "Land Surface Temperature": {"raster": "lst"},
+        "Normalized Vegetation Index": {"raster": "ndvi"},
+        "Population": {"raster": "pop"},
+        "Group HRI Athens center raster": {"raster": "hri"},
+        "Group HRI Athens center polygons": {"source": "hri_neighbourhoods", "style": "hvi5"},
+        "Γειτονίες Αθήνας (HRI)": {"source": "hri_neighbourhoods", "style": "hvi5"},
+        "Group HRI Very High": {"source": "hri_neighbourhoods", "style": "hvi5", "filter": ["==", ["get", "hvi_class"], 5]},
+        "Group HRI High": {"source": "hri_neighbourhoods", "style": "hvi5", "filter": ["==", ["get", "hvi_class"], 4]},
+        "Group HRI Medium": {"source": "hri_neighbourhoods", "style": "hvi5", "filter": ["==", ["get", "hvi_class"], 3]},
+        "Group Layer HRI Low": {"source": "hri_neighbourhoods", "style": "hvi5", "filter": ["==", ["get", "hvi_class"], 2]},
+        "Group Layer HRI Very Low": {"source": "hri_neighbourhoods", "style": "hvi5", "filter": ["==", ["get", "hvi_class"], 1]},
+        "Group Scocioeconomic Center": {"source": "hri_neighbourhoods", "style": {"type": "ramp", "field": "c_socio", "min": 1, "max": 5, "colors": ["#f2f0f7", "#9e9ac8", "#54278f"], "legend": "Κοινωνικοοικονομική τρωτότητα (1-5)"}},
+        "Group NDVI Center": {"source": "hri_neighbourhoods", "style": "class_heat", "field": "c_ndvi", "legend": "Έλλειψη πρασίνου (κλάση)"},
+        "Group LST Center": {"source": "hri_neighbourhoods", "style": "class_heat", "field": "c_lst", "legend": "LST (κλάση)"}
+      }
+    },
+    "2c69b05efa3c47d0ac512580915f7faa": {
+      "title": "Thesis Data",
+      "layers": {
+        "School": {"source": "thesis_school", "style": {"type": "point", "color": "#c0392b", "radius": 9, "stroke": "#ffffff", "legend": "School"}},
+        "School_Bus": {"source": "thesis_schoolbus", "style": {"type": "point", "color": "#f39c12", "radius": 4, "stroke": "#7a4d00", "legend": "School buses (parking)"}},
+        "SchoolBus": {"source": "thesis_schoolbus", "style": {"type": "point", "color": "#f39c12", "radius": 4, "stroke": "#7a4d00", "legend": "School buses (parking)"}},
+        "Students": {"source": "thesis_students", "style": {"type": "point", "color": "#2c7fb8", "radius": 2.5, "stroke": "#ffffff", "legend": "Students (pickup points)"}},
+        "Students-Copy": {"source": "thesis_students", "style": {"type": "point", "color": "#2c7fb8", "radius": 2.5, "stroke": "#ffffff", "legend": "Students (pickup points)"}},
+        "Students HotSpots": {"source": "thesis_students_hotspots", "style": {"type": "class", "field": "Gi_Bin",
+            "stops": [[-3, "#4575b5"], [-2, "#849eba"], [-1, "#c0ccbe"], [0, "#f2f2f2"], [1, "#fab984"], [2, "#ed7551"], [3, "#d62f27"]],
+            "labels": ["Cold spot 99%", "Cold spot 95%", "Cold spot 90%", "Not significant", "Hot spot 90%", "Hot spot 95%", "Hot spot 99%"], "legend": "Student hot spots (Gi*)", "opacity": 0.75}},
+        "Students_Ellipse": {"source": "thesis_students_ellipse", "style": {"type": "outline", "color": "#6a3d9a", "width": 2.5, "fill": "rgba(106,61,154,0.08)", "legend": "Standard deviational ellipse"}},
+        "Students_Central": {"source": "thesis_students_central", "style": {"type": "point", "color": "#1b9e77", "radius": 8, "stroke": "#ffffff", "legend": "Central feature"}},
+        "Students_Mean Center": {"source": "thesis_students_mean_center", "style": {"type": "point", "color": "#d95f02", "radius": 8, "stroke": "#ffffff", "legend": "Mean center"}},
+        "Students_Median Center": {"source": "thesis_students_median_center", "style": {"type": "point", "color": "#7570b3", "radius": 8, "stroke": "#ffffff", "legend": "Median center"}}
+      }
+    },
+    "00916ffd32604b70ae8ca9361df990b2": {
+      "title": "Routing for Thesis",
+      "layers": {
+        "Routes now": {"source": "thesis_now_routes", "style": {"type": "route", "field": "Name", "width": 2.2, "legend": "Current routes"}},
+        "Orders now": {"source": "thesis_now_orders", "style": {"type": "point", "color": "#2c7fb8", "radius": 2.5, "stroke": "#ffffff", "legend": "Student pickups"}},
+        "Depots now": {"source": "thesis_now_depots", "style": {"type": "square", "color": "#f39c12", "legend": "Bus depots"}},
+        "Depots visit now": {"source": "thesis_now_depot_visits", "style": {"type": "point", "color": "#7f8c8d", "radius": 3.5, "stroke": "#ffffff", "legend": "Depot visits"}},
+        "Routes optimized": {"source": "thesis_opt_routes", "style": {"type": "route", "field": "Name", "width": 2.2, "legend": "Optimized routes"}},
+        "Orders optimized": {"source": "thesis_opt_orders", "style": {"type": "point", "color": "#2c7fb8", "radius": 2.5, "stroke": "#ffffff", "legend": "Student pickups"}},
+        "Depots optimized": {"source": "thesis_opt_depots", "style": {"type": "square", "color": "#f39c12", "legend": "Bus depots"}},
+        "Depot visits optimized": {"source": "thesis_opt_depot_visits", "style": {"type": "point", "color": "#7f8c8d", "radius": 3.5, "stroke": "#ffffff", "legend": "Depot visits"}},
+        "Routes DS": {"source": "thesis_ds_routes", "style": {"type": "route", "field": "Name", "width": 2.2, "legend": "Routes (different order)"}},
+        "Orders DS": {"source": "thesis_ds_orders", "style": {"type": "point", "color": "#2c7fb8", "radius": 2.5, "stroke": "#ffffff", "legend": "Student pickups"}},
+        "Depots DS": {"source": "thesis_ds_depots", "style": {"type": "square", "color": "#f39c12", "legend": "Bus depots"}},
+        "Depots Visits DS": {"source": "thesis_ds_depot_visits", "style": {"type": "point", "color": "#7f8c8d", "radius": 3.5, "stroke": "#ffffff", "legend": "Depot visits"}},
+        "Now 7365": {"source": "thesis_now_orders", "filter": ["==", ["get", "RouteName"], "7365"], "style": {"type": "point", "color": "#c0392b", "radius": 5, "stroke": "#ffffff", "legend": "Route 7365 pickups (current)", "labelField": "Sequence"}},
+        "Routes now7365": {"source": "thesis_now_routes", "filter": ["==", ["get", "Name"], "7365"], "style": {"type": "line", "color": "#c0392b", "width": 4, "legend": "Route 7365 (current)"}},
+        "Scenario 7365": {"source": "thesis_opt_orders", "filter": ["==", ["get", "RouteName"], "7365"], "style": {"type": "point", "color": "#1a9850", "radius": 5, "stroke": "#ffffff", "legend": "Route 7365 pickups (scenario)", "labelField": "Sequence"}},
+        "Routes scenario 7365": {"source": "thesis_opt_routes", "filter": ["==", ["get", "Name"], "7365"], "style": {"type": "line", "color": "#1a9850", "width": 4, "legend": "Route 7365 (scenario)"}}
+      }
+    }
+  }
+}

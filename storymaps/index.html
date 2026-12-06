@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ιστορίες με χάρτες | Αλέξανδρος Πανταζής</title>
+<meta name="description" content="Story maps για τον Δείκτη Θερμικού Κινδύνου στην Αθήνα και τη βελτιστοποίηση διαδρομών σχολικών λεωφορείων με ΓΣΠ.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif@5.1.1/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans@5.1.1/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans@5.1.1/700.css">
+<style>
+  :root { --ink:#1d2b2a; --muted:#6b7b7a; --accent:#087a96; --accent-dark:#002625; --line:#dde4e3; --paper-2:#f4f7f6; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Noto Serif", Georgia, serif; color: var(--ink); background: #fff; }
+  header.hero { background: var(--accent-dark); color: #fff; padding: 72px 24px 64px; }
+  .wrap { width: min(1080px, calc(100% - 40px)); margin: 0 auto; }
+  header.hero h1 { font-family: "Noto Sans", sans-serif; font-size: clamp(30px, 4.4vw, 48px); line-height: 1.15; margin: 0 0 14px; }
+  header.hero p { font-size: 19px; line-height: 1.6; max-width: 760px; margin: 0; opacity: 0.92; }
+  header.hero a { color: #9fe3f2; }
+  section { padding: 48px 0 8px; }
+  section h2 { font-family: "Noto Sans", sans-serif; color: var(--accent-dark); font-size: 26px; margin: 0 0 6px; }
+  section .lead { color: var(--muted); font-family: "Noto Sans", sans-serif; font-size: 15px; margin: 0 0 22px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; }
+  a.card { display: flex; flex-direction: column; text-decoration: none; color: inherit; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: #fff; transition: box-shadow 0.2s, transform 0.2s; }
+  a.card:hover { box-shadow: 0 6px 22px rgba(0, 0, 0, 0.12); transform: translateY(-2px); }
+  a.card .img { aspect-ratio: 16 / 9; background: var(--paper-2) center / cover no-repeat; }
+  a.card .body { padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  a.card h3 { font-family: "Noto Sans", sans-serif; font-size: 19px; line-height: 1.3; margin: 0; color: var(--accent-dark); }
+  a.card p { margin: 0; font-size: 15.5px; line-height: 1.55; color: #3f5150; }
+  a.card .meta { margin-top: auto; font: 12.5px "Noto Sans", sans-serif; color: var(--muted); display: flex; gap: 10px; }
+  a.card .lang { background: var(--paper-2); padding: 1px 7px; border-radius: 3px; font-weight: 700; }
+  footer { margin-top: 56px; padding: 26px 0 40px; border-top: 1px solid var(--line); font: 13px/1.6 "Noto Sans", sans-serif; color: var(--muted); }
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <h1>Ιστορίες με χάρτες</h1>
+  <p>Story maps για τον θερμικό κίνδυνο και την ευαλωτότητα στην Αθήνα και για τη βελτιστοποίηση διαδρομών σχολικών λεωφορείων με Γεωγραφικά Συστήματα Πληροφοριών. <a href="https://alexpantaziss.github.io/portfolio/">Αλέξανδρος Πανταζής</a></p>
+</div></header>
+<main class="wrap">
+  <section>
+    <h2>Θερμικός κίνδυνος και ευαλωτότητα στην Αθήνα</h2>
+    <p class="lead">Τηλεπισκόπηση (Landsat, Sentinel-2), πληθυσμιακά και κοινωνικοοικονομικά δεδομένα, πολυκριτηριακή ανάλυση</p>
+    <div class="cards" id="heat"></div>
+  </section>
+  <section>
+    <h2>Βελτιστοποίηση διαδρομών σχολικών λεωφορείων</h2>
+    <p class="lead">Διπλωματική εργασία MSc, Network Analyst (VRP) και ModelBuilder</p>
+    <div class="cards" id="thesis"></div>
+  </section>
+  <footer>Αναδημοσίευση των αρχικών ιστοριών ArcGIS StoryMaps με ανοιχτά εργαλεία (MapLibre GL, Chart.js). Υπόβαθρο Esri World Light Gray Canvas.</footer>
+</main>
+<script>
+fetch("data/index.json").then(r => r.json()).then(items => {
+  for (const it of items) {
+    const a = document.createElement("a");
+    a.className = "card"; a.href = it.page || (it.slug + ".html");
+    a.innerHTML = `<div class="img" style="background-image:url('${it.image || ""}')"></div>
+      <div class="body"><h3></h3><p></p><div class="meta"><span class="lang">${it.lang.toUpperCase()}</span><span class="by"></span></div></div>`;
+    a.querySelector("h3").textContent = it.title;
+    a.querySelector("p").textContent = it.summary;
+    a.querySelector(".by").textContent = it.byline;
+    let g = document.getElementById(it.group);
+    if (!g) {
+      const sec = document.createElement("section");
+      sec.innerHTML = '<h2>Άλλες ιστορίες</h2><div class="cards"></div>';
+      document.querySelector("main").insertBefore(sec, document.querySelector("footer"));
+      g = sec.querySelector(".cards"); g.id = it.group;
+    }
+    g.appendChild(a);
+  }
+});
+</script>
+</body>
+</html>
