@@ -181,3 +181,13 @@ table.data tr:first-child td { background: var(--paper-2); font-weight: 600; }
 .story-button .btn { display: inline-block; padding: .7em 1.6em; border-radius: 6px; background: var(--accent, #087a96); color: #fff; font-weight: 700; text-decoration: none; }
 .story-button .btn:hover { filter: brightness(1.1); }
 .block.small { width: min(320px, calc(100% - 40px)); }
+.origin-note { width: min(var(--text-w), calc(100% - 40px)); margin: 40px auto 0; padding: 16px 18px; font: 13.5px/1.6 var(--sans); color: var(--muted); background: var(--paper-2); border-left: 3px solid var(--accent); border-radius: 4px; }
+.lang-switch { position: relative; flex: none; }
+.lang-switch .lang-cur { font: 600 13px var(--sans); color: var(--ink); background: var(--paper-2); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; cursor: pointer; }
+.lang-switch .lang-menu { display: none; position: absolute; right: 0; top: 100%; padding-top: 6px; min-width: 140px; }
+.lang-switch:hover .lang-menu, .lang-switch:focus-within .lang-menu { display: block; }
+.lang-switch .lang-menu a { display: block; background: #fff; padding: 8px 14px; color: var(--ink); text-decoration: none; font: 14px var(--sans); border: 1px solid var(--line); border-top: 0; }
+.lang-switch .lang-menu a:first-child { border-top: 1px solid var(--line); border-radius: 6px 6px 0 0; }
+.lang-switch .lang-menu a:last-child { border-radius: 0 0 6px 6px; }
+.lang-switch .lang-menu a:hover { background: var(--paper-2); color: var(--accent); }
+.lang-switch .lang-menu a.on { font-weight: 700; }

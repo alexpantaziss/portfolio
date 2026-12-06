@@ -26,13 +26,18 @@
         type: "raster", tileSize: 256, maxzoom: 16,
         tiles: ["https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"],
         attribution: "Esri, HERE, Garmin, © OpenStreetMap contributors"
+      },
+      labels: {
+        type: "raster", tileSize: 256, maxzoom: 16,
+        tiles: ["https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}"]
       }
     },
-    layers: [{ id: "background", type: "background", paint: { "background-color": "#eef1f0" } }, { id: "basemap", type: "raster", source: "basemap" }]
+    layers: [{ id: "background", type: "background", paint: { "background-color": "#eef1f0" } }, { id: "basemap", type: "raster", source: "basemap" },
+      { id: "labels", type: "raster", source: "labels" }]
   };
   const ROUTE_COLORS = ["#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#9467bd", "#8c564b", "#e377c2", "#17becf", "#bcbd22", "#393b79", "#ad494a", "#637939", "#7b4173", "#3182bd", "#e6550d", "#31a354"];
 
-  let S, MAPS, RASTERS;
+  let S, MAPS, RASTERS, INDEX;
   const geojsonCache = {};
   const nodeMaps = {};        // nodeId -> controller {apply(mapData)}
   const slideRegistry = {};   // immersive-slide nodeId -> {sidecar, index}
@@ -307,6 +312,7 @@
           const ids = await ensureLayer(map, mapId, t);
           ids.forEach(id => map.moveLayer(id));
         }
+        if (map.getLayer("labels")) map.moveLayer("labels"); // place names always on top of the data
         if (state.layers !== layers) return; // superseded while loading
         const want = new Set(visible.flatMap(t => (map.__lyr || {})[`${mapId}|${t}`] || []));
         Object.values(map.__lyr || {}).flat().forEach(id => map.setLayoutProperty(id, "visibility", want.has(id) ? "visible" : "none"));
@@ -384,8 +390,8 @@
   // ------------------------------------------------------------------ sidecar (immersive)
   function sidecarBlock(n) {
     const d = n.data || {};
-    const floating = d.subtype === "floating-panel";
-    const sec = el("section", "sidecar " + (floating ? "floating" : d.subtype === "docked-panel" ? "docked" : "slideshow") + (d.narrativePanelPosition === "end" ? " pos-end" : ""));
+    const floating = false; // floating panels are shown as a separate text column so the page scrolls easily
+    const sec = el("section", "sidecar " + (floating ? "floating" : (d.subtype === "docked-panel" || d.subtype === "floating-panel") ? "docked" : "slideshow") + (d.narrativePanelPosition === "end" ? " pos-end" : ""));
     const media = el("div", "sc-media"); const panels = el("div", "sc-panels");
     sec.append(media, panels);
     const slides = n.children.map(id => node(id));
@@ -402,7 +408,7 @@
     function stageFor(i) {
       const m = mediaNodeOf(i); if (!m) return null;
       if (m.type === "webmap") {
-        if (!mapStage) { mapStage = el("div", "stage"); media.appendChild(mapStage); mapCtl = createMap(mapStage, { cooperative: false }); }
+        if (!mapStage) { mapStage = el("div", "stage"); media.appendChild(mapStage); mapCtl = createMap(mapStage, { cooperative: true }); }
         return { el: mapStage, run: () => mapCtl.show(mapIdOf(m), m.data.mapLayers || defaultLayers(m), m.data.extent, m.data.isShowingLegend !== false,
           floating && innerWidth > 860 ? { top: 30, bottom: 30, right: 30, left: d.narrativePanelPosition === "end" ? 30 : Math.min(480, innerWidth * 0.36) } : 24) };
       }
@@ -555,6 +561,17 @@
       });
       h.appendChild(nav);
     }
+    const card = (INDEX || []).find(c => c.slug === SLUG);
+    if (card && card.translations) {
+      const names = { el: "Ελληνικά", en: "English" };
+      const sw = el("div", "lang-switch");
+      sw.appendChild(el("button", "lang-cur", `🌐 ${LANG.toUpperCase()} <span aria-hidden="true">▾</span>`));
+      const menu = el("div", "lang-menu");
+      Object.entries(card.translations).forEach(([lg, slug]) => {
+        const a = el("a", lg === LANG ? "on" : "", names[lg] || lg); a.href = slug + ".html"; a.lang = lg; menu.appendChild(a);
+      });
+      sw.appendChild(menu); h.appendChild(sw);
+    }
     return h;
   }
 
@@ -589,7 +606,7 @@
   async function boot() {
     const main = document.querySelector("main");
     main.innerHTML = `<div class="loading">${T.loading}</div>`;
-    [S, MAPS, RASTERS] = await Promise.all([PREVIEW ? Promise.resolve(PREVIEW()) : getJSON(`data/stories/${SLUG}.json`), getJSON("data/maps.json"), getJSON("data/rasters/rasters.json")]);
+    [S, MAPS, RASTERS, INDEX] = await Promise.all([PREVIEW ? Promise.resolve(PREVIEW()) : getJSON(`data/stories/${SLUG}.json`), getJSON("data/maps.json"), getJSON("data/rasters/rasters.json"), getJSON("data/index.json").catch(() => [])]);
     if (S.lang && S.lang !== LANG) { LANG = S.lang; T = TR[LANG] || T; NOTE_HRI = NOTE_HRI_TR[LANG]; document.documentElement.lang = LANG; }
     Object.entries(S.nodes).forEach(([id, n]) => { n.id = id; });
     const storyNode = node(S.root);
@@ -600,6 +617,11 @@
     document.body.insertBefore(headerBar(storyNode, navNode), main);
     if (coverNode) main.appendChild(coverBlock(coverNode));
     storyNode.children.forEach(id => { const t = node(id).type; if (t !== "storycover" && t !== "navigation") renderInto(main, id, false); });
+    if (S.sourceItem) { // stories that came from the University of Piraeus ArcGIS Online
+      main.appendChild(el("div", "origin-note", LANG === "el"
+        ? "Η ιστορία αυτή και τα δεδομένα της φιλοξενούνταν αρχικά στο ArcGIS Online του Πανεπιστημίου Πειραιώς. Μετά την ολοκλήρωση των σπουδών μου την αναδημιούργησα με το MapLibre GL, ώστε να παραμένει διαθέσιμη χωρίς να καταναλώνει χώρο."
+        : "This story and its data were originally hosted on the University of Piraeus ArcGIS Online. After completing my studies, I recreated it with MapLibre GL so that it stays available without taking up storage space."));
+    }
     document.title = strip(coverNode ? coverNode.data.title : "") || document.title;
     bindActions();
     navHighlight();

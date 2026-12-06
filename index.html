@@ -422,6 +422,12 @@
   .card-visual .vlabel .ico { width: 34px; height: 34px; margin-bottom: .5rem; opacity: .9; }
   .card-visual .vlabel .metric { font-family: var(--font-head); font-weight: 700; font-size: 2rem; line-height: 1; letter-spacing: -.02em; }
   .card-visual .vlabel .metric small { font-size: .85rem; font-weight: 500; opacity: .8; display: block; letter-spacing: 0; margin-top: .25rem; }
+  /* language choice on story map cards (shown on hover) */
+  .lang-pick { position: absolute; top: 12px; right: 12px; z-index: 3; display: flex; gap: 6px; opacity: 0; transform: translateY(-4px); transition: opacity .2s var(--ease), transform .2s var(--ease); }
+  .card:hover .lang-pick, .card:focus-within .lang-pick { opacity: 1; transform: none; }
+  .lang-pick span { background: rgba(255,255,255,.94); color: #111; font-size: .8rem; font-weight: 600; padding: .3rem .65rem; border-radius: 999px; box-shadow: 0 2px 8px rgba(0,0,0,.18); cursor: pointer; }
+  .lang-pick span:hover, .lang-pick span:focus { background: var(--color-accent); color: #fff; outline: none; }
+  @media (hover: none) { .lang-pick { opacity: 1; transform: none; } }
   .card-cat {
     position: absolute; top: var(--space-2); left: var(--space-3); z-index: 1;
     font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
@@ -946,6 +952,10 @@
         <!-- School Bus Routing -->
         <a class="card reveal" data-cat="optimization" href="storymaps/school-bus-routing-en.html" target="_blank" rel="noopener">
           <div class="card-visual">
+            <div class="lang-pick" aria-label="Choose language">
+              <span role="link" tabindex="0" data-href="storymaps/school-bus-routing-en.html">English</span>
+              <span role="link" tabindex="0" data-href="storymaps/school-bus-routing-gr.html">Ελληνικά</span>
+            </div>
             <img class="card-photo" src="bus-routing.jpg" alt="ArcGIS map of optimised school bus routes achieving 33% fleet reduction and 20% lower CO₂ emissions" loading="lazy">
             <span class="card-cat">Optimization · MSc Thesis</span>            
             <div class="vlabel">
@@ -1871,6 +1881,14 @@
     }
     draw();
   })();
+</script>
+<script>
+  // language choice on story map cards: open the chosen version instead of the card's default link
+  document.querySelectorAll('.lang-pick [data-href]').forEach(function (el) {
+    function go(e) { e.preventDefault(); e.stopPropagation(); window.open(el.dataset.href, '_blank', 'noopener'); }
+    el.addEventListener('click', go);
+    el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') go(e); });
+  });
 </script>
 </body>
 </html>

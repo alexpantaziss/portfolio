@@ -22,6 +22,10 @@
   "title": "Βελτιστοποίηση διαδρομών σχολικών λεωφορείων",
   "summary": "Βελτιστοποίηση διαδρομών σχολικών λεωφορείων με ΓΣΠ και εκτίμηση περιβαλλοντικού και οικονομικού αντικτύπου (διπλωματική).",
   "lang": "el",
+  "translations": {
+   "el": "school-bus-routing-gr",
+   "en": "school-bus-routing-en"
+  },
   "group": "thesis",
   "image": "media/GB8JyCBiDWbt49plQpqDL.png",
   "byline": "Αλέξανδρος Πανταζής"
@@ -31,6 +35,10 @@
   "title": "School Bus Route Optimization Using GIS",
   "summary": "School bus route optimization using GIS: environmental and economic impact (Marathon Data Conference).",
   "lang": "en",
+  "translations": {
+   "el": "school-bus-routing-gr",
+   "en": "school-bus-routing-en"
+  },
   "group": "thesis",
   "image": "media/GB8JyCBiDWbt49plQpqDL.png",
   "byline": "Alexandros Pantazis"
