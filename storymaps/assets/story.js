@@ -54,6 +54,9 @@
     return html
       .replace(/<span class="sm-text-color-([0-9a-fA-F]{6})">/g, '<span style="color:#$1">')
       .replace(/<span data-action-type="map-action" id="(a-[\w-]+)">/g, '<span class="map-action" data-action="$1" role="button" tabindex="0">')
+      // newer StoryMaps mark map actions as text-style actions: make them clickable when an action exists
+      .replace(/<span data-action-type="text-style-action" id="(a-[\w-]+)">/g, (m, id) =>
+        (S && (S.actions || []).some(a => a.data && a.data.actionId === id)) ? `<span class="map-action" data-action="${id}" role="button" tabindex="0">` : "<span>")
       .replace(/<a /g, '<a target="_blank" rel="noopener" ');
   }
   function sizeClass(n) {

@@ -150,6 +150,7 @@ figure.block > figcaption { text-align: center; }
 
 /* inline map actions */
 .map-action { cursor: pointer; border-bottom: 2px dotted currentColor; }
+.map-action::after { content: " ◉"; font-size: .75em; color: var(--accent); vertical-align: 1px; }
 .map-action:hover { filter: brightness(0.85); }
 .map-action.on { background: rgba(8, 122, 150, 0.1); }
 
