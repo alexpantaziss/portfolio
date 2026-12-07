@@ -81,7 +81,9 @@ table.data tr:first-child td { background: var(--paper-2); font-weight: 600; }
 .embed-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
 /* gallery */
-.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 230px)); justify-content: center; gap: 8px; }
+figure.block > figcaption { text-align: center; }
+.timeline .event .block { width: 100%; margin-left: 0; margin-right: 0; }
 .gallery img { width: 100%; height: 200px; object-fit: cover; border-radius: 3px; }
 
 /* timeline */
